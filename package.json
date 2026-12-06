@@ -1,0 +1,64 @@
+{
+  "name": "n01s-player",
+  "version": "1.1.0",
+  "description": "N0-1S Player",
+  "main": "main.js",
+  "author": "N0-1S",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "build:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^25.1.8",
+    "@electron/fuses": "^1.8.0"
+  },
+  "build": {
+    "appId": "com.n01s.player",
+    "productName": "N0-1S Player",
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "icon.ico"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.ico",
+      "icon.png"
+    ],
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.music"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp3",
+          "wav",
+          "flac",
+          "m4a",
+          "aac",
+          "ogg",
+          "opus"
+        ],
+        "name": "Audio",
+        "description": "Archivo de audio",
+        "role": "Viewer"
+      }
+    ],
+    "afterPack": "./afterPack.js"
+  }
+}
